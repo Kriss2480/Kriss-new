@@ -82,6 +82,13 @@ function demoResponse(cmd){
  };
  if(cmd==="03") return "43 01 71 03 00 00 00 >";
  if(cmd==="04") return "44 >";
+ if(cmd==="07") return "47 00 00 >";
+ if(cmd==="0A") return "4A 00 00 >";
+ if(cmd==="0202") return "42 02 01 71 >";
+ if(cmd==="0902") return "49 02 01 57 4D 57 53 56 33 43 35 30 54 58 31 32 33 34 35 36 >";
+ if(cmd==="0101") return "41 01 00 07 65 00 >";
+ if(cmd==="05") return "45 >";
+ if(cmd==="06") return "46 >";
  if(bytes[cmd]) return "41 "+cmd.slice(2)+" "+bytes[cmd].map(b=>b.toString(16).padStart(2,"0").toUpperCase()).join(" ")+" >";
  return "OK >";
 }
@@ -151,6 +158,28 @@ async function clearDtcs(){
  setStatus("Fault codes cleared (command sent).");
 }
 
+async function special(cmd,label){
+ setStatus("Running "+label+"…");
+ const resp=await send(cmd);
+ log(cmd+": "+resp.trim());
+ let extra="";
+ if(cmd==="07"||cmd==="0A"){
+  const codes=decodeDtcs(resp.replace(/^4[7A]/,"43"));
+  extra=codes.length?"<p><strong>Codes:</strong> "+codes.join(", ")+"</p>":"<p>No codes reported.</p>";
+ }
+ if(cmd==="0902"){
+  const hex=resp.replace(/[^0-9A-Fa-f]/g," ").split(/\s+/).filter(Boolean);
+  const chars=hex.map(h=>parseInt(h,16)).filter(n=>n>=32&&n<127).map(n=>String.fromCharCode(n)).join("");
+  const vin=chars.match(/[A-HJ-NPR-Z0-9]{17}/);
+  extra="<p><strong>VIN:</strong> "+(vin?vin[0]:"not decoded from response")+"</p>";
+ }
+ $("#specialOut").innerHTML="<div class='dtc'><strong>"+label+"</strong><span>"+resp.trim()+"</span></div>"+extra;
+ setStatus(label+" complete.");
+}
+function renderServiceFunctions(){
+ $("#serviceFunctions").innerHTML=(window.R56_SERVICE_FUNCTIONS||[]).map(f=>
+  `<div class="dtc"><strong>${f.executable?"In app":"BMW tool"}</strong><span><b>${f.name}</b> — ${f.tool}. ${f.safety}</span></div>`).join("");
+}
 function renderModules(){
  const q=($("#moduleSearch").value||"").toLowerCase();
  $("#modules").innerHTML=(window.R56_MODULES||[])
@@ -167,7 +196,14 @@ function renderModels(){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
- buildGauges();renderModules();renderModels();
+ buildGauges();renderModules();renderModels();renderServiceFunctions();
+ $("#readPending").onclick=()=>special("07","Pending codes");
+ $("#readPermanent").onclick=()=>special("0A","Permanent codes");
+ $("#readFreeze").onclick=()=>special("0202","Freeze frame");
+ $("#readVin").onclick=()=>special("0902","VIN");
+ $("#readReadiness").onclick=()=>special("0101","Readiness monitors");
+ $("#o2Tests").onclick=()=>special("05","Oxygen sensor tests");
+ $("#monitorTests").onclick=()=>special("06","On-board monitors");
  $("#connect").onclick=connect;
  $("#demo").onclick=()=>{demo=true;setStatus("Demo mode - simulated Cooper S data");startPolling();};
  $("#stop").onclick=()=>{stopPolling();setStatus("Polling stopped.");};

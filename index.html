@@ -46,6 +46,18 @@ pre{background:#0a0b0c;border:1px solid #333;border-radius:.5rem;padding:.7rem;h
 <button id="clearDtc" class="secondary">Clear fault codes</button>
 <div id="dtcs"><p>No codes read yet.</p></div>
 
+<h2>Special functions (bidirectional)</h2>
+<p>These send commands to the car, not just read from it. Generic OBD2 bidirectional functions work through an ELM327 adapter. BMW-specific service functions are listed with the tool they need, because a generic adapter cannot run them safely.</p>
+<button id="readPending" class="secondary">Pending codes (Mode 07)</button>
+<button id="readPermanent" class="secondary">Permanent codes (Mode 0A)</button>
+<button id="readFreeze" class="secondary">Freeze frame (Mode 02)</button>
+<button id="readVin" class="secondary">Read VIN (Mode 09)</button>
+<button id="readReadiness" class="secondary">Readiness monitors (Mode 01)</button>
+<button id="o2Tests" class="secondary">Oxygen sensor tests (Mode 05)</button>
+<button id="monitorTests" class="secondary">On-board monitors (Mode 06)</button>
+<div id="specialOut"><p>No special function run yet.</p></div>
+<div id="serviceFunctions"></div>
+
 <h2>Models covered</h2>
 <div id="models"></div>
 

@@ -60,3 +60,24 @@ window.R56_DTC_HINTS = {
  "P2885":"Boost pressure control deviation (BMW specific) - diverter valve, wastegate, boost leaks.",
  "P2D52":"Super knock (BMW specific, N14) - fuel quality, carbon, plugs; do not ignore."
 };
+
+window.R56_SERVICE_FUNCTIONS = [
+ {name:"Clear fault codes & MIL",tool:"This app / ELM327 (Mode 04)",safety:"Record codes first. Clearing resets readiness monitors.",executable:true},
+ {name:"Read pending / permanent codes",tool:"This app / ELM327 (Modes 07 & 0A)",safety:"Read-only.",executable:true},
+ {name:"Freeze frame snapshot",tool:"This app / ELM327 (Mode 02)",safety:"Read-only. Shows conditions when the fault set.",executable:true},
+ {name:"Readiness monitors",tool:"This app / ELM327 (Mode 01 PID 01)",safety:"Read-only. Needed before MOT emissions readiness.",executable:true},
+ {name:"Oxygen sensor & on-board monitor tests",tool:"This app / ELM327 (Modes 05 & 06)",safety:"Read-only test results from the ECU.",executable:true},
+ {name:"Throttle body adaptation reset",tool:"ISTA / INPA / BMW-capable scanner",safety:"Follow the guided relearn; idle may hunt until adaptations rebuild.",executable:false},
+ {name:"VANOS adaptation reset",tool:"ISTA / INPA",safety:"Only after timing/VANOS repairs. Wrong use can mask a stretched chain.",executable:false},
+ {name:"Fuel adaptation / mixture reset",tool:"ISTA / INPA",safety:"After fixing air/fuel faults; expect a relearn period.",executable:false},
+ {name:"Battery registration & type change",tool:"ISTA / BimmerLink / BMW-capable scanner (IBS cars)",safety:"Register same-spec battery; coding needed if capacity/type changes.",executable:false},
+ {name:"Service interval (CBS) reset",tool:"Cluster buttons or ISTA",safety:"Only after the service is actually done.",executable:false},
+ {name:"Steering angle sensor calibration",tool:"ISTA / BMW-capable scanner",safety:"Wheels straight, level ground; needed after alignment/SZL work.",executable:false},
+ {name:"DSC / ABS bleed & sensor calibration",tool:"ISTA",safety:"Pressure bleeder and guided routine; brakes are safety-critical.",executable:false},
+ {name:"Injector coding / quantity adjustment",tool:"ISTA (diesel N47 mainly)",safety:"Enter each injector's calibration code exactly.",executable:false},
+ {name:"DPF regeneration (diesel)",tool:"ISTA / BMW-capable scanner",safety:"Hot exhaust, outdoors only, follow temperature and fuel conditions.",executable:false},
+ {name:"Electronic parking brake service mode",tool:"Not applicable to most R56 (manual handbrake)",safety:"R56 hatch uses a cable handbrake.",executable:false},
+ {name:"Key programming / CAS- EWS alignment",tool:"Specialist BMW tools only",safety:"Immobiliser security function. Not an ELM327 job.",executable:false},
+ {name:"Module coding & flashing",tool:"BimmerCode (coding) / ISTA-P, WinKFP (flashing)",safety:"Back up first, charger connected, never interrupt a flash.",executable:false},
+ {name:"Component activation tests (fan, fuel pump, solenoids)",tool:"ISTA / INPA",safety:"Active tests move real hardware; keep clear of belts/fans.",executable:false}
+];
