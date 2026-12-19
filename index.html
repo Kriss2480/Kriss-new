@@ -65,6 +65,7 @@ pre{background:#0a0b0c;border:1px solid #333;border-radius:.5rem;padding:.7rem;h
 <li>Back up each module in BimmerCode before coding it. FRM especially: a failed write can corrupt it.</li>
 </ol>
 <p><strong>Why this web app cannot use the Wi-Fi dongle directly:</strong> browsers cannot open raw TCP sockets, which is how Wi-Fi ELM327/ENET dongles talk (usually 192.168.0.10:35000 for ELM Wi-Fi, or BMW HSFZ on port 6801 for ENET). This app's live-data connection therefore uses Bluetooth ELM327 in Chrome. For coding with your Wi-Fi dongle, BimmerCode itself is the right tool; use the module and coding catalogue above as your checklist of what to look for in each module.</p>
+<p><strong>Kriss's adapter: Vgate iCar Pro Wi-Fi.</strong> Wi-Fi network name <strong>V-LINK</strong>, adapter IP <strong>192.168.0.10</strong>, port <strong>35000</strong>. Join V-LINK in phone Wi-Fi settings and decline prompts to switch to a network with internet; turn off Wi-Fi Assist if the phone keeps dropping it. The dongle auto-sleeps - unplug and replug to wake it. BimmerCode is on Vgate's supported-app list for this adapter; once on V-LINK, BimmerCode should find it when you select MINI R56 and connect.</p>
 <p>Useful BimmerCode modules on the R56 map to this catalogue as: Footwell Module = FRM, Instrument Cluster = KOMBI, Junction Box = JBE, Car Access System = CAS, Air Conditioning = IHKA, Headunit = RAD/CCC/CIC, Roof Function Centre = FZD.</p>
 </div>
 
