@@ -54,6 +54,20 @@ pre{background:#0a0b0c;border:1px solid #333;border-radius:.5rem;padding:.7rem;h
 <input id="moduleSearch" placeholder="Search modules or coding options, e.g. FRM, LED, digital speed…">
 <div id="modules"></div>
 
+<h2>Using a BimmerCode Wi-Fi dongle</h2>
+<div class="module">
+<p>If you have a BimmerCode-compatible <strong>Wi-Fi</strong> dongle (for example an ENET Wi-Fi adapter or a Wi-Fi OBD adapter listed by BimmerCode), use it like this:</p>
+<ol>
+<li>Plug the dongle into the OBD2 port in the driver's footwell.</li>
+<li>Switch the ignition on (engine off is fine for coding; keep a battery charger connected).</li>
+<li>On your phone, join the dongle's Wi-Fi network (often named after the adapter, e.g. ENET, OBDLink or similar). Turn off mobile-data auto-switch / Wi-Fi assist if the phone keeps dropping the connection because the dongle has no internet.</li>
+<li>Open <strong>BimmerCode</strong>, select your car (MINI R56), choose the Wi-Fi/ENET connection type if asked, and connect.</li>
+<li>Back up each module in BimmerCode before coding it. FRM especially: a failed write can corrupt it.</li>
+</ol>
+<p><strong>Why this web app cannot use the Wi-Fi dongle directly:</strong> browsers cannot open raw TCP sockets, which is how Wi-Fi ELM327/ENET dongles talk (usually 192.168.0.10:35000 for ELM Wi-Fi, or BMW HSFZ on port 6801 for ENET). This app's live-data connection therefore uses Bluetooth ELM327 in Chrome. For coding with your Wi-Fi dongle, BimmerCode itself is the right tool; use the module and coding catalogue above as your checklist of what to look for in each module.</p>
+<p>Useful BimmerCode modules on the R56 map to this catalogue as: Footwell Module = FRM, Instrument Cluster = KOMBI, Junction Box = JBE, Car Access System = CAS, Air Conditioning = IHKA, Headunit = RAD/CCC/CIC, Roof Function Centre = FZD.</p>
+</div>
+
 <h2>Adapter log</h2>
 <pre id="log"></pre>
 </main>
